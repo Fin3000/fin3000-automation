@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Eigene Fin3000-Node für n8n mit zwölf Aktionen für Kunden, Rechnungen, Belege, Bankumsätze, offene Posten und Buchungsvorschauen. Zwei Beispiele und ein isolierter Testablauf ergänzen das Paket. Die bestehende REST-API bleibt unverändert.
+
 - Die Einführung unterscheidet den KI-Zugang über MCP von den Vorlagen für n8n und Make.
 
 - Die Beschreibung für n8n und Make und der Titel der Vorlage für Rechnungsentwürfe sind auf Deutsch. Der Ablauf bleibt unverändert.

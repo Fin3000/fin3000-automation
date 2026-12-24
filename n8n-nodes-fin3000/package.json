@@ -1,0 +1,63 @@
+{
+	"name": "@fin3000/n8n-nodes-fin3000",
+	"version": "0.1.0",
+	"description": "Collect receipts, create invoice drafts, manage customers, check open items and review bank transactions in Fin3000, the AI-first accounting platform from Germany.",
+	"license": "MIT",
+	"homepage": "https://fin3000.com/dev/rest-api/",
+	"keywords": [
+		"n8n-community-node-package",
+		"fin3000",
+		"accounting",
+		"invoices",
+		"receipts"
+	],
+	"author": {
+		"name": "Fin3000",
+		"email": "mail@fin3000.com",
+		"url": "https://fin3000.com/"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Fin3000/fin3000-automation.git",
+		"directory": "n8n-nodes-fin3000"
+	},
+	"bugs": {
+		"url": "https://github.com/Fin3000/fin3000-automation/issues"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"test": "node --test test/node.test.mjs"
+	},
+	"files": [
+		"dist/nodes",
+		"dist/credentials",
+		"examples/*.json"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/Fin3000Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Fin3000/Fin3000.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"@types/node": "22.19.11",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"typescript": "5.9.2",
+		"n8n-workflow": "2.50.15"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
