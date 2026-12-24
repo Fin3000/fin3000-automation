@@ -1,0 +1,12 @@
+[
+  {
+    "name": "businessUnitId",
+    "type": "text",
+    "label": "Business unit ID",
+    "required": true,
+    "validate": {
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "help": "Enter one UUID from businessUnits[].id in GET /connection/."
+  }
+]
