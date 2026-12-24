@@ -1,5 +1,5 @@
 {
-  "name": "Preview a Fin3000 invoice draft from a confirmed sales order",
+  "name": "Fin3000 · Rechnungsentwurf aus einer Auftragsbestätigung vorbereiten",
   "active": false,
   "nodes": [
     {

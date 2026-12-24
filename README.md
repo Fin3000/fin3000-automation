@@ -1,5 +1,7 @@
 # Fin3000 mit n8n und Make verbinden
 
+Rechnungen und Buchhaltung für Selbstständige und Unternehmen jeder Größe in Deutschland. Rufe mit n8n oder Make überfällige Rechnungen aus Fin3000 ab und erstelle mit n8n Rechnungsentwürfe aus Auftragsbestätigungen.
+
 | Aufgabe | Vorlage | Ergebnis |
 |---|---|---|
 | Überfällige Kundenrechnungen abrufen | [n8n-Workflow](fin3000-n8n.json) · [Direktdownload](https://raw.githubusercontent.com/Fin3000/fin3000-automation/main/fin3000-n8n.json) | Erste Seite mit bis zu 50 Forderungen |
