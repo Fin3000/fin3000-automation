@@ -1,6 +1,8 @@
 # Fin3000 mit n8n und Make verbinden
 
-Rechnungen und Buchhaltung für Selbstständige und Unternehmen jeder Größe in Deutschland. Rufe mit n8n oder Make überfällige Rechnungen aus Fin3000 ab und erstelle mit n8n Rechnungsentwürfe aus Auftragsbestätigungen.
+Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland. Rufe mit n8n oder Make überfällige Rechnungen ab und bereite mit n8n Rechnungsentwürfe aus Auftragsbestätigungen vor.
+
+Du möchtest deine [Buchhaltung von einem KI-Agenten erledigen lassen](https://fin3000.com/ki-assistent/)? Verbinde ihn über MCP mit Fin3000. Die folgenden Vorlagen verwenden die REST-API.
 
 | Aufgabe | Vorlage | Ergebnis |
 |---|---|---|
