@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Die Einführung unterscheidet den KI-Zugang über MCP von den Vorlagen für n8n und Make.
+
 - Die Beschreibung für n8n und Make und der Titel der Vorlage für Rechnungsentwürfe sind auf Deutsch. Der Ablauf bleibt unverändert.
 
 - Zwei n8n-Vorlagen für offene Forderungen und Rechnungsentwürfe sowie ein Beispiel für eine private Make-App auf Basis der Fin3000-API v0.73.0.
