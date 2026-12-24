@@ -1,0 +1,102 @@
+[
+  {
+    "name": "asOf",
+    "type": "text",
+    "label": "As of"
+  },
+  {
+    "name": "side",
+    "type": "text",
+    "label": "Side"
+  },
+  {
+    "name": "scopeApplied",
+    "type": "text",
+    "label": "Scope"
+  },
+  {
+    "name": "businessUnitsIncluded",
+    "type": "array",
+    "spec": {
+      "type": "text"
+    },
+    "label": "Business units"
+  },
+  {
+    "name": "countReturned",
+    "type": "number",
+    "label": "Returned"
+  },
+  {
+    "name": "countTotal",
+    "type": "number",
+    "label": "Total"
+  },
+  {
+    "name": "truncated",
+    "type": "boolean",
+    "label": "More items available"
+  },
+  {
+    "name": "nextCursor",
+    "type": "text",
+    "label": "Next cursor"
+  },
+  {
+    "name": "summary",
+    "type": "collection",
+    "label": "Summary"
+  },
+  {
+    "name": "results",
+    "type": "array",
+    "label": "Invoices (first 50)",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "id",
+          "type": "text",
+          "label": "ID"
+        },
+        {
+          "name": "documentNumber",
+          "type": "text",
+          "label": "Invoice number"
+        },
+        {
+          "name": "dueDate",
+          "type": "text",
+          "label": "Due date"
+        },
+        {
+          "name": "daysOverdue",
+          "type": "number",
+          "label": "Days overdue"
+        },
+        {
+          "name": "partner",
+          "type": "text",
+          "label": "Customer"
+        },
+        {
+          "name": "openAmount",
+          "type": "collection",
+          "label": "Outstanding",
+          "spec": [
+            {
+              "name": "amount",
+              "type": "text",
+              "label": "Amount"
+            },
+            {
+              "name": "currency",
+              "type": "text",
+              "label": "Currency"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

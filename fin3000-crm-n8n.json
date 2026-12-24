@@ -1,0 +1,242 @@
+{
+  "name": "Preview a Fin3000 invoice draft from a confirmed sales order",
+  "active": false,
+  "nodes": [
+    {
+      "id": "64b711c8-1a2c-4f07-a1ec-3d3915b6ee40",
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1304704f-95d0-47c0-9bdb-22192919be63",
+      "name": "Enter order and request IDs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "506a0215-75f9-4adf-9755-43538a493da6",
+              "name": "sourceDocumentId",
+              "value": "ORDER-UUID",
+              "type": "string"
+            },
+            {
+              "id": "e9f9786b-2a44-41f5-9904-00b86e95a1aa",
+              "name": "requestId",
+              "value": "REQUEST-UUID",
+              "type": "string"
+            },
+            {
+              "id": "a16b9909-5d9c-404c-bbcf-4b836bd0d2ac",
+              "name": "saveDraft",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "ad4fd398-43e9-4b44-8a5f-2744c4a5978e",
+      "name": "Valid order and request IDs?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "99ff93db-c000-4aa3-b721-77aab826230d",
+              "leftValue": "={{ $json.sourceDocumentId || '' }}",
+              "rightValue": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "a706df21-727b-46bb-9e38-5b03cb9934ed",
+              "leftValue": "={{ $json.requestId || '' }}",
+              "rightValue": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "id": "256bfb3b-91e7-41d1-a403-ec909c04be49",
+      "name": "Prepare invoice draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.fin3000.com/api/v1/integrations/operations/create-invoice-draft/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { sourceDocumentId: $json.sourceDocumentId, relation: 'followup', dryRun: $json.saveDraft !== true } }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 30000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.requestId }}"
+            }
+          ]
+        }
+      },
+      "position": [
+        744,
+        -112
+      ]
+    },
+    {
+      "id": "44a8deb3-71b3-4289-86c9-72ae69d8cc4e",
+      "name": "Check both IDs",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "Set sourceDocumentId and requestId to UUIDs. Retry the same operation with the same requestId."
+      },
+      "position": [
+        744,
+        112
+      ]
+    },
+    {
+      "id": "ec2e8540-b308-40ea-8a24-aa3af2692190",
+      "name": "Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -590,
+        -245
+      ],
+      "parameters": {
+        "content": "## Prepare an invoice from a sales order\n\n### How it works\nStart with an existing Fin3000 order confirmation. The workflow previews a follow-up invoice using the current order details. Only an explicit save creates a draft. It never issues an invoice or emails a customer.\n\n### Setup\n1. Store a dedicated Fin3000 API key with invoice draft permissions as a Bearer Auth credential in the HTTP Request node. Limit access to the relevant company.\n2. Set sourceDocumentId to the UUID of the order confirmation and requestId to a fresh UUID. Leave saveDraft off.\n3. Run and review the preview. To save, use a new requestId and turn saveDraft on. Verify the resulting draft in Fin3000, especially if the order has changed.\n\n### Customization\nMap IDs from your CRM. Keep the same requestId for retries of the same request. Reset saveDraft after saving.",
+        "height": 680,
+        "width": 500,
+        "color": 1
+      }
+    },
+    {
+      "id": "d31ec4df-702e-4e8b-a2d2-476273727a97",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -55,
+        -210
+      ],
+      "parameters": {
+        "content": "### Set the order and request IDs\nStart manually. Use a Fin3000 order UUID and a separate, stable request UUID. The default previews the draft.",
+        "height": 445,
+        "width": 470,
+        "color": 7
+      }
+    },
+    {
+      "id": "8f1cd488-ad13-4912-a8a1-61d2eb30bb64",
+      "name": "Results",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        425,
+        -260
+      ],
+      "parameters": {
+        "content": "### Check the outcome\nInvalid UUIDs stop the workflow. Review the API response before proceeding. When retrying after a timeout, keep all inputs unchanged.",
+        "height": 590,
+        "width": 615,
+        "color": 7
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Enter order and request IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enter order and request IDs": {
+      "main": [
+        [
+          {
+            "node": "Valid order and request IDs?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid order and request IDs?": {
+      "main": [
+        [
+          {
+            "node": "Prepare invoice draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check both IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

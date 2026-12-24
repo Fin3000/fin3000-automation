@@ -1,0 +1,20 @@
+{
+  "url": "/operations/list-open-items/",
+  "method": "POST",
+  "type": "json",
+  "body": {
+    "side": "receivable",
+    "overdueOnly": true,
+    "pageSize": 50,
+    "businessUnitId": "{{ifempty(parameters.businessUnitId; \"UNGUELTIG\")}}"
+  },
+  "followRedirects": false,
+  "followAllRedirects": false,
+  "response": {
+    "valid": "{{statusCode === 200}}",
+    "output": "{{body}}",
+    "error": {
+      "message": "Fin3000 HTTP {{statusCode}}. Zugang, Firmen-ID und Leserechte prüfen."
+    }
+  }
+}

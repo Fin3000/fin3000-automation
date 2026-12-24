@@ -1,0 +1,19 @@
+{
+  "baseUrl": "https://api.fin3000.com/api/v1/integrations",
+  "headers": {
+    "authorization": "Bearer {{connection.apiKey}}"
+  },
+  "followRedirects": false,
+  "followAllRedirects": false,
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body"
+    ]
+  },
+  "response": {
+    "error": {
+      "message": "Fin3000 HTTP {{statusCode}}. Zugang, Firmen-ID und Leserechte prüfen."
+    }
+  }
+}

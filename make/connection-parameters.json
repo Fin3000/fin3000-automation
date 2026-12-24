@@ -1,0 +1,9 @@
+[
+  {
+    "name": "apiKey",
+    "type": "password",
+    "label": "Fin3000 API key",
+    "required": true,
+    "help": "Requires Payments read access and its dependencies across all business units. The module filters the results by unit. For a single-unit grant, use Fin3000 directly. Enter the key without the Bearer prefix."
+  }
+]

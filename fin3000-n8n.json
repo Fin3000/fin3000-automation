@@ -1,0 +1,212 @@
+{
+  "name": "Fin3000 · Überfällige Kundenrechnungen einer Firma (erste 50)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8d4a39ca-031f-4fa2-8358-80ef41803d41",
+      "name": "Manuell starten",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "8d4a39ca-031f-4fa2-8358-80ef41803d42",
+      "name": "Firmen-ID eintragen",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d4a39ca-031f-4fa2-8358-80ef41803d46",
+              "name": "businessUnitId",
+              "value": "FIRMEN-UUID-EINTRAGEN",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "8d4a39ca-031f-4fa2-8358-80ef41803d43",
+      "name": "Firmen-ID gültig?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8d4a39ca-031f-4fa2-8358-80ef41803d47",
+              "leftValue": "={{ $json.businessUnitId || '' }}",
+              "rightValue": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "id": "8d4a39ca-031f-4fa2-8358-80ef41803d44",
+      "name": "Überfällige Forderungen · erste 50",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.fin3000.com/api/v1/integrations/operations/list-open-items/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={\"side\":\"receivable\",\"overdueOnly\":true,\"pageSize\":50,\"businessUnitId\":\"{{ $json.businessUnitId || 'UNGUELTIG' }}\"}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "position": [
+        744,
+        -112
+      ]
+    },
+    {
+      "id": "8d4a39ca-031f-4fa2-8358-80ef41803d45",
+      "name": "Firmen-ID fehlt oder ist ungültig",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "Trage im Schritt „Firmen-ID eintragen“ die UUID aus businessUnits[].id für genau eine Firma ein."
+      },
+      "position": [
+        744,
+        112
+      ]
+    },
+    {
+      "id": "81ff6eb7-39f2-4f3b-b403-f998886ca652",
+      "name": "Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -590,
+        -245
+      ],
+      "parameters": {
+        "content": "## Review overdue invoices in Fin3000\n\n### How it works\nRun this workflow manually to retrieve up to 50 overdue customer invoices for one company. It checks the company ID before contacting Fin3000. You can review the first page without changing invoices, creating reminders or contacting customers.\n\n### Setup\n1. Create a dedicated read-only Fin3000 API key for payments and its required permissions. The operation requires access across all companies. The company ID filters results only. Check who can access the connection before sharing this workflow.\n2. Save the key as a Bearer Auth credential on the HTTP Request node.\n3. Copy the company UUID from the Fin3000 connection response into businessUnitId. Run once and inspect the response.\n\n### Customization\nFor larger portfolios, follow the pagination information in the result. Keep execution data private.",
+        "height": 680,
+        "width": 500,
+        "color": 1
+      }
+    },
+    {
+      "id": "35e519b2-888d-4a99-9b11-8c3c934e73f3",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -55,
+        -210
+      ],
+      "parameters": {
+        "content": "### Choose a company\nStart manually. Replace the placeholder in the next node with the company UUID. Store credentials only on the HTTP Request node.",
+        "height": 445,
+        "width": 470,
+        "color": 7
+      }
+    },
+    {
+      "id": "6c005174-4b67-4d83-bb16-dccba71b632a",
+      "name": "Results",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        425,
+        -260
+      ],
+      "parameters": {
+        "content": "### Check the first page\nThe upper branch retrieves overdue invoices. The lower branch stops on a malformed ID before any HTTP request.",
+        "height": 590,
+        "width": 615,
+        "color": 7
+      }
+    }
+  ],
+  "connections": {
+    "Manuell starten": {
+      "main": [
+        [
+          {
+            "node": "Firmen-ID eintragen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firmen-ID eintragen": {
+      "main": [
+        [
+          {
+            "node": "Firmen-ID gültig?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firmen-ID gültig?": {
+      "main": [
+        [
+          {
+            "node": "Überfällige Forderungen · erste 50",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Firmen-ID fehlt oder ist ungültig",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}
