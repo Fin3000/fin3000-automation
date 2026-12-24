@@ -1,0 +1,11 @@
+{
+  "node": "@fin3000/n8n-nodes-fin3000.fin3000",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Finance & Accounting"],
+  "alias": ["Accounting", "Bookkeeping", "Invoices", "Receipts", "Germany"],
+  "resources": {
+    "credentialDocumentation": [{"url":"https://github.com/Fin3000/fin3000-automation/tree/main/n8n-nodes-fin3000#credentials"}],
+    "primaryDocumentation": [{"url":"https://github.com/Fin3000/fin3000-automation/tree/main/n8n-nodes-fin3000"}]
+  }
+}

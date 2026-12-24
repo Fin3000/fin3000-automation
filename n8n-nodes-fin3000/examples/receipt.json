@@ -1,0 +1,107 @@
+{
+	"name": "Fin3000 - Upload a receipt and check status",
+	"nodes": [
+		{
+			"name": "Start manually",
+			"id": "7e4bd528-8dbb-4606-b1a0-2d5a1a66b06e",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"parameters": {},
+			"position": [0, 0]
+		},
+		{
+			"name": "Prepare a synthetic XML file",
+			"id": "5ef3534d-656b-4ff4-8952-8324c3fe81e3",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"parameters": {
+				"jsCode": "const xml = '<example>Training file only</example>';\nreturn [{ json: { sourceId: 'training-file-1' }, binary: { data: await this.helpers.prepareBinaryData(Buffer.from(xml), 'training.xml', 'application/xml') } }];"
+			},
+			"position": [230, 0]
+		},
+		{
+			"name": "Upload to a disposable company",
+			"id": "152862eb-5125-4676-a649-857f6c9e88a1",
+			"type": "@fin3000/n8n-nodes-fin3000.fin3000",
+			"typeVersion": 1,
+			"parameters": {
+				"resource": "receipt",
+				"operation": "uploadReceipt",
+				"binaryField": "data",
+				"reference": "={{ $json.sourceId }}",
+				"companyId": "",
+				"resumeOnly": false
+			},
+			"position": [460, 0]
+		},
+		{
+			"name": "Read the latest status",
+			"id": "de3b5ab9-bd4c-4de4-8223-27cc8997b309",
+			"type": "@fin3000/n8n-nodes-fin3000.fin3000",
+			"typeVersion": 1,
+			"parameters": {
+				"resource": "receipt",
+				"operation": "getStatus",
+				"companyId": "",
+				"batchId": "={{ $json.batchId }}"
+			},
+			"position": [690, 0]
+		},
+		{
+			"name": "Instructions",
+			"id": "d56ab93e-0dfe-45cc-bb36-baf705a19a44",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"parameters": {
+				"content": "### Upload one receipt\nUse a test company with its existing automation rules reviewed. Select the same Fin3000 credential and company in both actions. This example creates a real upload reservation and transfers a synthetic XML file that can be rejected by the scanner. To import a real receipt, replace the example step with a trusted source that supplies the data binary field and a stable sourceId. Review each status before retrying.",
+				"width": 690,
+				"height": 210,
+				"color": 1
+			},
+			"position": [-80, -290]
+		}
+	],
+	"connections": {
+		"Start manually": {
+			"main": [
+				[
+					{
+						"node": "Prepare a synthetic XML file",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare a synthetic XML file": {
+			"main": [
+				[
+					{
+						"node": "Upload to a disposable company",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload to a disposable company": {
+			"main": [
+				[
+					{
+						"node": "Read the latest status",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1",
+		"saveDataSuccessExecution": "none",
+		"saveDataErrorExecution": "none",
+		"saveManualExecutions": false,
+		"saveExecutionProgress": false
+	}
+}

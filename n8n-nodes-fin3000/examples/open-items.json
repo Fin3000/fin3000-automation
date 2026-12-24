@@ -1,0 +1,62 @@
+{
+	"name": "Fin3000 - Check overdue receivables",
+	"nodes": [
+		{
+			"name": "Start manually",
+			"id": "0ac6873f-4217-4454-8523-0f44b95ae4f4",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"parameters": {},
+			"position": [0, 0]
+		},
+		{
+			"name": "Get overdue receivables",
+			"id": "9b58c2f5-602c-4230-aa3e-a77599c860c3",
+			"type": "@fin3000/n8n-nodes-fin3000.fin3000",
+			"typeVersion": 1,
+			"parameters": {
+				"resource": "openItem",
+				"operation": "listOpenItems",
+				"side": "receivable",
+				"companyId": "",
+				"overdueOnly": true,
+				"pageSize": 50
+			},
+			"position": [260, 0]
+		},
+		{
+			"name": "Instructions",
+			"id": "5b7332d2-2d39-41dd-986c-b78a52c12758",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"parameters": {
+				"content": "### Read one page of overdue receivables\nChoose a Fin3000 API key with Payments read access across all companies and select one company. Run manually. Check results and countTotal. If truncated is true, use nextCursor as Cursor with the same filters to read the next page. This workflow does not contact customers.",
+				"width": 690,
+				"height": 210,
+				"color": 1
+			},
+			"position": [-80, -290]
+		}
+	],
+	"connections": {
+		"Start manually": {
+			"main": [
+				[
+					{
+						"node": "Get overdue receivables",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"active": false,
+	"settings": {
+		"executionOrder": "v1",
+		"saveDataSuccessExecution": "none",
+		"saveDataErrorExecution": "none",
+		"saveManualExecutions": false,
+		"saveExecutionProgress": false
+	}
+}

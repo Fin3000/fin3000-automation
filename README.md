@@ -2,6 +2,18 @@
 
 Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland. Rufe mit n8n oder Make überfällige Rechnungen ab und bereite mit n8n Rechnungsentwürfe aus Auftragsbestätigungen vor.
 
+## Fin3000 als eigene n8n-Node
+
+Du kannst Rechnungsentwürfe anlegen, Belege hochladen, Kunden verwalten, Bankumsätze und offene Posten abrufen und Buchungen zur Prüfung vorbereiten. Eine Anmeldung für die [Fin3000-API](https://fin3000.com/dev/rest-api/) lässt sich in mehreren Workflows verwenden. Die Node bucht und versendet keine Rechnungen.
+
+[Installation und englische Paketdokumentation](n8n-nodes-fin3000/README.md) · [Offene Forderungen](n8n-nodes-fin3000/examples/open-items.json) · [Beleg und Status](n8n-nodes-fin3000/examples/receipt.json)
+
+Für den lokalen Test das Paket in einer eigenen n8n-Instanz installieren. In **Credentials** einen Zugang vom Typ **Fin3000 API** mit dem Schlüssel ohne Bearer-Präfix anlegen. Unter **Resource** den Bereich und unter **Operation** die Aktion wählen. Zuerst eine kleine Suche mit einem Leseschlüssel testen. Offene Posten und Bankumsätze erfordern die Freigabe über alle Firmen. Forderungen lassen sich auf eine Firma eingrenzen, Verbindlichkeiten gelten für das ganze Konto.
+
+Bei Kunden und Rechnungsentwürfen zeigt **Preview** die geplante Änderung. **Apply** speichert sie. Für **Request Reference** pro Auftrag eine unveränderliche Quell-ID verwenden. Für den Belegtest eine Wegwerffirma wählen. Der Upload überträgt die Datei und kann dort bestehende Automatiken auslösen. Erst nach Prüfung aktivieren. Angaben zum Prüfstand und die Installationswege stehen in der Paketdokumentation.
+
+## Eigenständige Workflows
+
 Du möchtest deine [Buchhaltung von einem KI-Agenten erledigen lassen](https://fin3000.com/ki-assistent/)? Verbinde ihn über MCP mit Fin3000. Die folgenden Vorlagen verwenden die REST-API.
 
 | Aufgabe | Vorlage | Ergebnis |
