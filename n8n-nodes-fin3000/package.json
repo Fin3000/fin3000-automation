@@ -1,15 +1,29 @@
 {
 	"name": "@fin3000/n8n-nodes-fin3000",
 	"version": "0.1.0",
-	"description": "Collect receipts, create invoice drafts, manage customers, check open items and review bank transactions in Fin3000, the AI-first accounting platform from Germany.",
+	"description": "Create invoice drafts, collect receipts and prepare DATEV account proposals in n8n with Fin3000.com, the AI-first accounting platform from Germany.",
 	"license": "MIT",
 	"homepage": "https://fin3000.com/dev/rest-api/",
 	"keywords": [
 		"n8n-community-node-package",
+		"n8n",
 		"fin3000",
+		"fin3000.com",
+		"buchhaltung",
+		"rechnungen",
+		"belege",
+		"belegerfassung",
+		"offene-posten",
+		"bankumsätze",
+		"datev",
 		"accounting",
+		"bookkeeping",
+		"ai-accounting",
 		"invoices",
-		"receipts"
+		"receipts",
+		"accounts-receivable",
+		"accounts-payable",
+		"bank-transactions"
 	],
 	"author": {
 		"name": "Fin3000",

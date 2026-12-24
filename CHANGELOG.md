@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Die Paketbeschreibung und die Anleitungen für Fin3000.com zeigen konkrete n8n-Abläufe für Rechnungen, Belege, offene Posten und DATEV-Kontovorschläge. Die Beispiele sind direkt verlinkt.
+
 - Eigene Fin3000-Node für n8n mit zwölf Aktionen für Kunden, Rechnungen, Belege, Bankumsätze, offene Posten und Buchungsvorschauen. Zwei Beispiele und ein isolierter Testablauf ergänzen das Paket. Die bestehende REST-API bleibt unverändert.
 
 - Die Einführung unterscheidet den KI-Zugang über MCP von den Vorlagen für n8n und Make.
