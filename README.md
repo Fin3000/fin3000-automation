@@ -1,16 +1,32 @@
-# Fin3000 mit n8n und Make verbinden
+# Fin3000.com – Rechnungen und Buchhaltung mit n8n und Make automatisieren
 
-Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland. Rufe mit n8n oder Make überfällige Rechnungen ab und bereite mit n8n Rechnungsentwürfe aus Auftragsbestätigungen vor.
+Rechnungen vorbereiten, Belege einsammeln und offene Posten im Blick behalten. [Fin3000.com](https://fin3000.com/) ist die AI-First-Buchhaltungslösung aus Deutschland für Selbstständige und Unternehmen jeder Größe.
 
-## Fin3000 als eigene n8n-Node
+## Was kann ich mit n8n in meiner Buchhaltung automatisieren?
 
-Du kannst Rechnungsentwürfe anlegen, Belege hochladen, Kunden verwalten, Bankumsätze und offene Posten abrufen und Buchungen zur Prüfung vorbereiten. Eine Anmeldung für die [Fin3000-API](https://fin3000.com/dev/rest-api/) lässt sich in mehreren Workflows verwenden. Die Node bucht und versendet keine Rechnungen.
+Die Fin3000-Node bietet zwölf Aktionen. Du kannst denselben Zugang zur [Fin3000 REST-API](https://fin3000.com/dev/rest-api/) in mehreren Workflows verwenden.
 
-[Installation und englische Paketdokumentation](n8n-nodes-fin3000/README.md) · [Offene Forderungen](n8n-nodes-fin3000/examples/open-items.json) · [Beleg und Status](n8n-nodes-fin3000/examples/receipt.json)
+| Aufgabe | So funktioniert es |
+|---|---|
+| [Rechnungen schreiben](https://fin3000.com/rechnungen/) | Kunden suchen, Auftragspositionen übernehmen und den Rechnungsentwurf prüfen. Bei 100 € netto und 19 % Umsatzsteuer siehst du vor dem Speichern 119 € brutto. Die Rechnung stellst du in Fin3000 aus. |
+| [Belege automatisch einsammeln](https://fin3000.com/belegerfassung/) | Wähle Gmail, Outlook oder Google Drive als Quelle in n8n und lade den Anhang oder die Datei herunter. Fin3000 übernimmt die Datei. Über die Stapel-ID fragst du den Bearbeitungsstand ab. |
+| Kundendaten pflegen | Kunden suchen, einzelne Datensätze lesen, neue Kunden anlegen oder gezielt die gewünschten Felder ändern. |
+| Offene Posten prüfen | Überfällige Kundenrechnungen je Firma abrufen und offene Lieferantenrechnungen für das gesamte Konto ansehen. |
+| [Bankumsätze ohne Beleg finden](https://fin3000.com/banking/) | Firma und Zeitraum wählen und nach Umsätzen ohne verknüpftes Dokument filtern. |
+| [Buchungen mit DATEV-Konten vorbereiten](https://fin3000.com/buchhaltung/) | Den Buchungskontext eines Umsatzes abrufen und einen Kontovorschlag zur Prüfung öffnen. Du entscheidest in Fin3000, ob gebucht wird. |
 
-Für den lokalen Test das Paket in einer eigenen n8n-Instanz installieren. In **Credentials** einen Zugang vom Typ **Fin3000 API** mit dem Schlüssel ohne Bearer-Präfix anlegen. Unter **Resource** den Bereich und unter **Operation** die Aktion wählen. Zuerst eine kleine Suche mit einem Leseschlüssel testen. Offene Posten und Bankumsätze erfordern die Freigabe über alle Firmen. Forderungen lassen sich auf eine Firma eingrenzen, Verbindlichkeiten gelten für das ganze Konto.
+### Zwei Beispiele für den Einstieg
 
-Bei Kunden und Rechnungsentwürfen zeigt **Preview** die geplante Änderung. **Apply** speichert sie. Für **Request Reference** pro Auftrag eine unveränderliche Quell-ID verwenden. Für den Belegtest eine Wegwerffirma wählen. Der Upload überträgt die Datei und kann dort bestehende Automatiken auslösen. Erst nach Prüfung aktivieren. Angaben zum Prüfstand und die Installationswege stehen in der Paketdokumentation.
+- [Überfällige Rechnungen abrufen](n8n-nodes-fin3000/examples/open-items.json) liest die erste Ergebnisseite. Bei weiteren Treffern verwendest du `nextCursor`. Der Workflow verschickt keine Mahnungen.
+- [Beleg hochladen und Status prüfen](n8n-nodes-fin3000/examples/receipt.json) überträgt eine XML-Testdatei. Nutze eine Testfirma, da der Upload vorhandene Automatisierungen auslösen kann.
+
+### Fin3000 mit n8n verbinden
+
+1. In einer selbst gehosteten n8n-Instanz unter **Settings → Community nodes** nach `@fin3000/n8n-nodes-fin3000` suchen. Installiere die Node ab Version `0.1.0`. Solange npm nur `0.0.0-stage` zeigt, steht die erste Veröffentlichung noch aus.
+2. In Fin3000 einen [API-Schlüssel mit passenden Rechten anlegen](https://fin3000.com/hilfe/api-und-webhooks-einrichten/). In n8n unter **Credentials → Fin3000 API** nur den Schlüssel eintragen.
+3. Einen manuellen Start und danach **Fin3000 → Search customers** hinzufügen. Firma auswählen und mit einer Kundensuche beginnen. Bei Änderungen zeigt **Preview** die Vorschau. **Apply** speichert. Als **Request Reference** pro Auftrag eine feste Quell-ID verwenden.
+
+[Alle zwölf Aktionen, benötigte Rechte und Installationsanleitung auf Englisch](n8n-nodes-fin3000/README.md)
 
 ## Eigenständige Workflows
 
